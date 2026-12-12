@@ -7,6 +7,20 @@ What changes for the people who run and use MeetHub, newest first. The format fo
 
 —
 
+## [0.3.1] — 2026-12-12
+
+**Security and dependency updates; nothing to change in your installation.**
+
+### Changed
+
+- Built with Go 1.27.5 and Echo 5.5.0, whose fixes include a crash on flushing a response and query parameters
+  read after a request is replaced.
+
+### Security
+
+- The DTLS library used by meeting recordings and the TURN check goes to pion/dtls 3.1.16, fixing six reported
+  vulnerabilities (GO-2026-7040, GO-2026-7056, GO-2026-7057, GO-2026-7066, GO-2026-7068, GO-2026-7069).
+
 ## [0.3.0] — 2026-11-17
 
 **A setup wizard, the AI key and more settings in Administration, a status you choose, and subtler corners.
