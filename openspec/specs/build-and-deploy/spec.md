@@ -9,7 +9,8 @@ Docker.
 
 ### Requirement: Containerized build
 `make build` SHALL build the SPA and the Go binary inside Docker containers with pinned base images, needing only
-Docker (and make) on the host, and SHALL write a single static `dist/meethub` executable for linux/amd64.
+Docker (and make) on the host, and SHALL write a single static `dist/meethub` executable for linux/amd64. The Go
+images (the build stage and the tools image) SHALL pin the same Go release, by tag and digest.
 
 #### Scenario: Build on a clean host
 - **GIVEN** a host with Docker and make but no Go or Node.js
@@ -22,6 +23,11 @@ Docker (and make) on the host, and SHALL write a single static `dist/meethub` ex
 - **WHEN** the developer runs the single `docker build --platform linux/amd64 --target export --output dist .` command
   documented in the README
 - **THEN** `dist/meethub` is produced, reporting version `dev` when no version is passed
+
+#### Scenario: One Go release for build and checks
+- **GIVEN** the `GO_IMAGE` arguments of `Dockerfile` and `docker/tools.Dockerfile`
+- **WHEN** they are compared
+- **THEN** both name the same `golang:<version>` release, each followed by an `@sha256:` digest
 
 ### Requirement: Only linux/amd64 is produced
 The build SHALL target linux/amd64 only; no other operating system or architecture is built, packaged or released.
